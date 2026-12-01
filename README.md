@@ -13,7 +13,7 @@ Awesome-Text-Editing
 
 > A curated list of text-in-image generation and editing methods, covering scene text replacement, text insertion, text removal, multilingual visual text rendering, style-preserving editing, and visual document editing.
 
-> **Last updated / 文献检索截止：2026-11-16** · 本轮核验新增与变更资源；历史链接沿用各次核验记录。年份按首次公开时间记录；已确认的会议/期刊另行标注。
+> **Last updated / 文献检索截止：2026-12-01** · 本轮核验新增与变更资源；历史链接沿用各次核验记录。年份按首次公开时间记录；已确认的会议/期刊另行标注。
 
 本项目旨在收集和梳理 **图像中文字编辑（Text-in-Image Editing / Scene Text Editing）** 相关工作，包括自然场景文字替换、广告海报文字生成、文档图像文字编辑、多语言文字渲染、文字擦除与重绘、OCR / glyph / layout 约束生成，以及对应的数据集与评测基准。
 
@@ -83,6 +83,7 @@ Awesome-Text-Editing
 
 ## 最近更新
 
+- **2026-12-01**：检索 2026-11-17 至 2026-12-01 的新进展，新增 GuideCache、DiffCTE，并回补 GlyphAtlas 及其训练数据；确认 GlyphAnchor 已于 11 月 17 日发布推理代码和三套模型权重，InfoTextBench 仍待发布。同步任务索引、方法说明和资源表，区分论文结果、可用实现与推理限制。
 - **2026-11-16**：检索 2026-10-20 至 2026-11-16 的新进展，新增 TextRIRO、HarmonyText、FlowTranslator、NitroFusion2、StepX-OPD、Four-Step Text-Bearing Image Generation、Krea 3、WeGenEditBench，并回补 InnoText、TextRefine、SenseNova-U1.5、Qwen-Image-2.1 / Turbo、MOSS-Image、InfoEdit 和视频文字编辑工作；补齐 PixText / TextVerifier / TextCtrl 的官方资源，记录 TailSteer 与 GlyphAnchor 的发布状态。
 - **2026-10-19**：补充 2026-08-08 之后的 PixText、TextVerifier、IDSpect、GlyphAnchor、STEPS、LoGAN、PosterText、InfoVis、UltraText Bench、VTR-Bench 等工作，新增像素级局部修复、IDS 字形结构验证、密集文字与视频文字评测条目。
 - **2026-08-08**：补充 JoyType、RepText、EasyText、ControlText、DanceText、TextSculptor 等最新工作，更新文献截止日期和链接核验。
@@ -177,7 +178,7 @@ Awesome-Text-Editing
 | **SenseNova-U1.5** | 2026 | foundation model · text-rich generation / editing | 8B-MoT, encoder/VAE-free visual path + multi-expert distillation | Chinese / English | eval: text rendering / infographic / editing benchmarks | [technical report](https://arxiv.org/abs/2609.11929) | [code](https://github.com/OpenSenseNova/SenseNova-U1) / [model](https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT) |
 | **PosterText** | 2026 | framework · poster generation / editing | text-patch atomic operations + curriculum / RL / spatial self-distillation | — | train/eval: patch-level e-commerce poster data / benchmark | [arXiv](https://arxiv.org/abs/2608.16289) | — |
 | **TextRefine** | 2026 | method · poster text insertion / replacement | operation-specific rewards + target-character CTC supervision | — | data: OpenTextEdit (100K images) | [arXiv](https://arxiv.org/abs/2608.19637) | — |
-| **GlyphAnchor** | 2026 | method · rendering / editing | position-anchored glyph patch priors + text-aware post-training | — | eval: InfoTextBench | [NeurIPS 2026](https://arxiv.org/abs/2609.02349) | —（代码 / benchmark 待发布） |
+| **GlyphAnchor** | 2026 | method · rendering / editing | position-anchored glyph patch priors + staged SFT / text-aware NFT | Chinese / English | eval: InfoTextBench / LongTextBench / ChineseWord | [NeurIPS 2026](https://arxiv.org/abs/2609.02349) | [inference code](https://github.com/FireRedTeam/GlyphAnchor) / [models](https://huggingface.co/innerway/GlyphAnchor)；InfoTextBench 待发布 |
 | **LoGAN** | 2026 | framework · font localization | VLM agent + glyph diffusion + spacing/kerning transfer | 27+ languages | eval: multilingual font / logo datasets | [ECCV 2026](https://arxiv.org/abs/2609.07029) | — |
 | **Qwen-Image-2.1 / Turbo** | 2026 | foundation model · generation / editing / RGBA | 7B single-stream DiT + mixed-granularity attention + prefix KV reuse | multilingual | showcases: typography / multi-reference / local editing | [official release](https://github.com/QwenLM/Qwen-Image-2.1) | [model](https://huggingface.co/Qwen/Qwen-Image-2.1) / [8-step Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) |
 | **InfoEdit** | 2026 | benchmark · infographic editing | global layout reflow + logical-relation-aware evaluation | — | eval: 1,000 infographics / 4,000 instructions | [arXiv](https://arxiv.org/abs/2609.33286) | [code](https://github.com/InfoEdit/InfoEdit) / [data](https://huggingface.co/datasets/InfoEdit/InfoEdit) |
@@ -198,6 +199,9 @@ Awesome-Text-Editing
 | **Krea 3** | 2026 | foundation model · text-rich image editing | native 2K training + text / typography / region rewards | multilingual examples | eval: public text-editing benchmarks / CPI-Bench | [technical report](https://www.krea.ai/blog/krea-3-technical-report) | [hosted model](https://www.krea.ai/) |
 | **Four-Step Text-Bearing Image Generation** | 2026 | method · four-step text rendering | GLM-Image distribution matching + local response regularization + teacher text training | — | eval: CVTG-2K / GenEval; Qwen-Image transfer experiments | [arXiv](https://arxiv.org/abs/2611.12042) | — |
 | **HarmonyText** | 2026 | method · mask-free replacement | RePair data synthesis + region-decoupled / high-frequency supervision | Chinese / English | train: STE25K; eval: HarmonyText-Bench | [arXiv](https://arxiv.org/abs/2611.17733) | — |
+| **GlyphAtlas** | 2026 | method · rendering / replacement | independent-resolution glyph atlas + atlas-anchored attention + mask-weighted flow matching | multilingual; Chinese / English + zero-shot script evaluation | train: GlyphAtlas-Data-1.5M; eval: AnyText / TextOCR / Total-Text / ReCTS / STIPLAR | [arXiv](https://arxiv.org/abs/2611.20192) | [code](https://github.com/Fr0zenCrane/GlyphAtlas) / [model](https://huggingface.co/Fr0zencr4nE/GlyphAtlas) / [data](https://huggingface.co/datasets/Fr0zencr4nE/GlyphAtlas-Data-1.5M) |
+| **GuideCache** | 2026 | method · text-preserving inference acceleration | selective recomputation of both CFG branches using predicted guidance error | Chinese / English | eval: LongText-Bench / DrawBench on Z-Image and Qwen-Image | [arXiv](https://arxiv.org/abs/2611.25382) | — |
+| **DiffCTE** | 2026 | method · replacement / style transfer | VLM Style Abstractor + conditioned diffusion + self-supervised reconstruction | English; Chinese style-transfer examples | eval: ArT / COCOText / TextOCR / ICDAR13 | [arXiv](https://arxiv.org/abs/2611.38390) | — |
 
 > **口径说明**：`首发` 指首次公开年份，`论文 / Venue` 仅在官方页面可确认时标注录用 venue；`train` / `eval` / `both` 区分训练资源和评测资源；`—` 表示截至核验日未找到官方公开资源。STR 在本文中专指 **Scene Text Removal**。¹ RewriteNet 论文中的官方仓库已不可访问，因此不再提供失效链接。
 
@@ -231,11 +235,22 @@ Awesome-Text-Editing
 2026  FlowTranslator / Trajectory-Aligned Glyph Rendering (图内翻译与视频轨迹对齐改字)
 2026  NitroFusion2 / StepX-OPD / Four-Step Generation (少步采样与文字渲染能力的联合保留)
 2026  Krea 3 / InfoEdit / WeGenEditBench            (文字/排版/区域奖励与布局、清单式评测)
+2026  GlyphAtlas / GuideCache / DiffCTE             (独立字形细节参考、文字保真缓存加速与风格条件编辑)
 ```
 
 ### 1.3 近期进展与资源状态
 
-本轮重点检索 **2026-10-20 至 2026-11-16**，并回补此前漏收的相关发布。以下比较依据各自论文或官方说明，未在统一环境复测；不同 benchmark 的分数不作横向排名。
+本轮重点检索 **2026-11-17 至 2026-12-01**，并回补此前漏收的 GlyphAtlas。以下比较依据各自论文或官方说明，未在统一环境复测；不同 benchmark 的分数不作横向排名。
+
+| 方向 / 工作 | 本轮关注点 | 截至 2026-12-01 的公开状态 |
+|-------------|------------|-------------------------|
+| **GlyphAnchor** | 已提供 Qwen-Image-Edit-2511、FireRed-Image-Edit-1.1 与 Z-Image 三个版本；原生位置编码锚定 glyph patch，结合分阶段 SFT 与文字感知 NFT | 11 月 17 日[发布推理代码](https://github.com/FireRedTeam/GlyphAnchor/commit/e31616b40c64e776d8e3819e25e8781fa256ada6)；[模型仓库](https://huggingface.co/innerway/GlyphAnchor)已核实权重分片，InfoTextBench 仍待发布 |
+| **GlyphAtlas** | 11 月 15 日论文；将布局参考与高分辨率笔画参考分开，关注小字、密集文字与多区域编辑 | [训练 / 推理代码](https://github.com/Fr0zenCrane/GlyphAtlas)、[模型](https://huggingface.co/Fr0zencr4nE/GlyphAtlas)与[训练数据](https://huggingface.co/datasets/Fr0zencr4nE/GlyphAtlas-Data-1.5M)公开，已核实模型权重分片；官方推理说明采用 512×512、1–8 个文字区域 |
+| **GuideCache** | 11 月 19 日首发、20 日修订；针对特征缓存导致文字错误，选择性重算 CFG 双分支中的高误差 token | 仅核实[论文](https://arxiv.org/abs/2611.25382)，未核实官方实现；计算量约降至完整采样的 1/2.4，实测延迟加速另行报告；属于生成推理加速而非专用改字模型 |
+| **DiffCTE** | 11 月 28 日提交；Style Abstractor 提取字体、颜色等风格条件，展示从英文向中文迁移风格 | 仅核实[论文](https://arxiv.org/abs/2611.38390)，未核实官方代码 / 权重；对照主要为 SRNet、MOSTEL、SD1/2 与 DiffSTE，不能据此推断优于当前 DiT 基座 |
+| **HarmonyText** | 区域解耦与高频监督仍可作为背景保持、笔画清晰度的训练设计参考 | 本轮复核仍仅有[论文](https://arxiv.org/abs/2611.17733)可确认；未核实官方代码 / 数据下载 |
+
+**上一轮资源快照（2026-11-16）**：保留已核验记录；GlyphAnchor 的后续发布以上表为准。
 
 | 方向 / 工作 | 本轮关注点 | 截至 2026-11-16 的公开状态 |
 |-------------|------------|-------------------------|
@@ -246,7 +261,7 @@ Awesome-Text-Editing
 | **MOSS-Image** | 长段中英文与结构布局；Base / SFT 和 prompt enhancement 构成公开生成系统 | [代码](https://github.com/OpenMOSS/MOSS-Image)与权重可用；官方 Base / SFT 发布范围为 text-to-image |
 | **NitroFusion2 / StepX-OPD / Four-Step Text-Bearing Image Generation** | 分别从 text-stream 对抗蒸馏、多专家与步数联合蒸馏、局部响应正则保留少步文字质量 | NitroFusion2 已有代码 / 权重，11 月 12 日另发 ControlNet-Union；后两项目前仅核实论文 |
 | **Krea 3** | 2K 训练与文字内容、排版、区域保持奖励；报告讨论奖励导致字重和字号漂移的问题 | 11 月 3 日发布[技术报告](https://www.krea.ai/blog/krea-3-technical-report)；可通过托管产品使用，未核实公开权重 |
-| **PixText / TextVerifier / GlyphAnchor** | 局部文字修复、结构错误验证与位置锚定 glyph 三条路线 | PixText / TextVerifier 已有代码、模型与评测数据；GlyphAnchor 的[官方公告](https://github.com/FireRedTeam/GlyphAnchor/blob/main/README.md)仍标记代码和 InfoTextBench 待发布 |
+| **PixText / TextVerifier** | 局部文字修复与结构错误验证 | 已有代码、模型与评测数据；GlyphAnchor 后续状态见本轮表 |
 
 > **资源口径**：论文、项目公告、可执行代码、模型权重与数据分别核验；“未核实到”不等于承诺后续一定发布。`—` 不作为已开源实现。仓库自身的 Apache-2.0 许可不替代各模型 / 数据的许可。
 
@@ -275,6 +290,8 @@ Awesome-Text-Editing
 | **Self-Prompting STE** | 从原图直接构造 glyph/style prompt，以 MM-DiT in-context learning 做开放词表编辑 |
 | **STEPS** | 用 contrastive style encoder 分离文字风格与内容，提升字体、颜色、方向和背景保持 |
 | **GlyphAnchor / PixText** | 分别用位置锚定 glyph prior 和 pixel-space grouped generation 做高保真替换与局部修复 |
+| **GlyphAtlas** | 用独立分辨率 glyph atlas 提供笔画细节，按区域绑定注意力，支持小字、密集文字和多区域替换 |
+| **DiffCTE** | 用 VLM Style Abstractor 提取源图风格条件，再以自监督扩散重建学习字体、颜色保持与跨语言迁移 |
 | **UM-Text / WeEdit** | 用 VLM 规划和 glyph-guided SFT/RL 支持自然语言、翻译、组合与 reasoning 编辑 |
 | **TextSculptor / TextWand** | 用大规模 paired data 和统一模型覆盖 replacement，并提供专用 benchmark |
 | **TextRIRO** | 在真实图像上做 Shuffle&Crop 构造监督，减少合成训练对的域差 |
@@ -348,6 +365,8 @@ Awesome-Text-Editing
 | **TextPecker / GlyphPrinter / POCA** | 用结构异常 reward、region-grouped DPO 与 Pareto curriculum 改善 glyph accuracy 与美学平衡 |
 | **Qwen-Image / Qwen-Image-2.0 / Boogu-Image-0.1** | 基座模型级文字渲染，覆盖长文本、中文、海报、幻灯片和信息图 |
 | **GlyphAnchor** | 用与原生位置编码对齐的 glyph patch prior 提升长文本、密集文字和罕见字渲染 |
+| **GlyphAtlas** | 将场景内布局图与独立字形 atlas 结合，避免小文字区域限制笔画参考分辨率 |
+| **GuideCache** | 在缓存加速中选择性重算 CFG 双分支，减少文字错误；评测同时报告文字正确率和计算 / 延迟成本 |
 | **IDSpect / TextVerifier** | 以 IDS 分解和逐字验证识别 OCR 不敏感的错笔画、错部件和空间关系 |
 | **AnyText / AnyText2** | 面向开放域 multilingual visual text generation |
 | **InnoText / MOSS-Image** | 分别强化小字、多尺度渲染，以及中英长文本和结构布局 |
@@ -380,6 +399,8 @@ Awesome-Text-Editing
 | **MULTITEXTEDIT** | 3,600 个实例、12 种语言、5 个视觉域、7 类编辑操作，专门评估跨语言退化 |
 | **InnoText / MOSS-Image / SenseNova-U1.5** | 补充中英文生成、长文本与文字编辑路线 |
 | **FlowTranslator** | 评估完整图内翻译，包含 PRIM 与 ScenePair 翻译为中文的设置 |
+| **GlyphAnchor / GlyphAtlas** | 前者强化中英长文本与中文生僻字；后者以独立字形参考支持多语言编辑，并用仅中英训练的 GlyphAtlas-Bi 评估日、韩、阿拉伯文零样本迁移 |
+| **DiffCTE** | 展示英文到中文的字体、颜色与笔画风格迁移；不等同于完整多语言 benchmark 覆盖 |
 
 ### 2.6 Visual Document Editing（视觉文档与设计图编辑）
 
@@ -412,11 +433,11 @@ Awesome-Text-Editing
 
 | 任务 \ 方法 | GAN / Translation | Decomposition / Recognition | Stroke / Glyph / Layout | Diffusion / Flow | MLLM / Agent | Data / Benchmark |
 |-------------|:-----------------:|:---------------------------:|:-----------------------:|:----------------:|:------------:|:----------------:|
-| **Replacement** | STEFANN / SRNet / SwapText | RewriteNet / RS-STE / TripleFDS | MOSTEL / TextCtrl / GlyphMastero | DiffSTE / DiffUTE / FLUX-Text / OmniText / TextFlow / Self-Prompting STE / TextWand / TextRIRO / HarmonyText | UM-Text / Qwen-Image | ScenePair / TextSculpt / WeEdit / TextWand / RIROCommon / HarmonyText-Bench |
+| **Replacement** | STEFANN / SRNet / SwapText | RewriteNet / RS-STE / TripleFDS / DiffCTE | MOSTEL / TextCtrl / GlyphMastero / GlyphAnchor / GlyphAtlas | DiffSTE / DiffUTE / FLUX-Text / OmniText / TextFlow / Self-Prompting STE / TextWand / TextRIRO / HarmonyText | UM-Text / Qwen-Image | ScenePair / TextSculpt / WeEdit / TextWand / RIROCommon / HarmonyText-Bench |
 | **Addition** | — | — | GlyphControl / AnyText / UTDesign | DiffSTE / OmniText / TextWand | TextDiffuser-2 / UM-Text / WeEdit / Qwen-Image | TextSculpt / WeEdit-Bench |
 | **Removal** | EnsNet / MTRNet / EraseNet | FETNet | Stroke Erasing / PERT / PSSTRNet | DiffSTR / OmniText / TextWand | WeEdit | SCUT-EnsText / TextSculpt / TextWand |
-| **Rendering** | — | FontAdapter | GlyphDraw / Glyph-ByT5 / CharGen / GlyphPrinter | TextDiffuser / AnyText / TextCrafter / StyleTextGen | SceneVTG / TextDiffuser-2 / GlyphDraw2 | MARIO-Eval / CVTG-2K / TextInVision |
-| **Multilingual** | — | LoGAN / FontAdapter | GlyphDraw / Glyph-ByT5-v2 / GlyphMastero | AnyText / FLUX-Text / StyleTextGen / Self-Prompting STE | UM-Text / WeEdit / Qwen-Image | MULTITEXTEDIT / UMT / WeEdit-Bench |
+| **Rendering** | — | FontAdapter | GlyphDraw / Glyph-ByT5 / CharGen / GlyphPrinter / GlyphAnchor / GlyphAtlas | TextDiffuser / AnyText / TextCrafter / StyleTextGen / GuideCache (acceleration) | SceneVTG / TextDiffuser-2 / GlyphDraw2 | MARIO-Eval / CVTG-2K / TextInVision |
+| **Multilingual** | — | LoGAN / FontAdapter / DiffCTE | GlyphDraw / Glyph-ByT5-v2 / GlyphMastero / GlyphAnchor / GlyphAtlas | AnyText / FLUX-Text / StyleTextGen / Self-Prompting STE | UM-Text / WeEdit / Qwen-Image | MULTITEXTEDIT / UMT / WeEdit-Bench |
 | **Document / Poster** | — | layer / attribute disentanglement | UTDesign / glyph-layout control | Qwen-Image / Boogu-Image / PosterText / TextRefine / Krea 3 | MiLDEAgent / UM-Text / InfoVis / InnoAds / MOSS-Image | TextEditBench / VDE / MiLDEBench / VisSlideBench / InfoEdit / WeGenEditBench |
 | **Video text editing** | — | recognizer-feature supervision | trajectory-aligned glyph reference | Trajectory-Aligned Glyph Rendering | — | VTEdit |
 
@@ -580,6 +601,11 @@ Diffusion 让 text-in-image editing 从局部替换走向开放域图像编辑�
   * 论文：[arXiv 2611.17733](https://arxiv.org/abs/2611.17733)
   * 简介：基于 FireRed-Image-Edit-v1.1 做 mask-free 中英文改字。RePair 反向精炼后生成 STE25K；RDO 分别约束编辑区与保留区，CHFTG 加入级联小波高频监督，减少背景漂移和边缘平滑。配套 155 图 HarmonyText-Bench，以及无需成对目标 GT 的颜色分布差异 CDD 和局部和谐评估 HAM；代码 / 数据下载尚未核实。
 
+* **DiffCTE**：
+  * 论文：[DiffCTE: Consistent Style Text Editing with Diffusion Model](https://arxiv.org/abs/2611.38390) · 首次提交 2026-11-28。
+  * 简介：由视觉编码器、Style Abstractor 和文字解码器提取风格条件与编辑位置，以条件扩散和自监督重建学习文字替换。论文展示字体、颜色、笔画边缘保持，以及英文到中文的风格迁移。
+  * 评测与状态：在 ArT、COCOText、TextOCR 和 ICDAR13 上报告 OCR exact match 与人工文字正确率；主要对照为 SRNet、MOSTEL、SD1/2 和 DiffSTE，尚不能证明相对当前 DiT 基座的优势。截至 2026-12-01 未核实官方代码 / 权重。
+
 * **FlowTranslator**：
   * 论文：[arXiv 2611.04303](https://arxiv.org/abs/2611.04303)
   * 简介：training-free 图内机器翻译。OCR 与 LLM 产生目标文字指令，RCR 在早期局部解除噪声耦合，CE 在中期放大编辑位移；评测同时覆盖翻译结果与图像中文字读回，不能直接与只接受给定目标文字的编辑系统等同。
@@ -660,8 +686,15 @@ Diffusion 让 text-in-image editing 从局部替换走向开放域图像编辑�
 
 * **GlyphAnchor**：
   * 论文：[NeurIPS 2026](https://arxiv.org/abs/2609.02349) · [OpenReview](https://openreview.net/forum?id=c3aMyawBN4)
-  * 状态：截至 2026-11-16，官方仓库仅有公告与素材，代码及 InfoTextBench 尚待发布。
-  * 简介：将轻量 glyph patch 与目标图的原生位置编码锚定，兼容 text-to-image 和 image-editing DiT，并配套 InfoTextBench 评测长文本、密集排版和罕见字。
+  * 状态：2026-11-17 发布[推理代码](https://github.com/FireRedTeam/GlyphAnchor)和[模型权重](https://huggingface.co/innerway/GlyphAnchor)，包含 Z-Image、FireRed-Image-Edit-1.1、Qwen-Image-Edit-2511 三个版本。截至 2026-12-01，InfoTextBench 仍标记待发布。
+  * 简介：将轻量 glyph patch 与目标图的原生位置编码锚定，兼容 text-to-image 和 image-editing DiT；分阶段 SFT 从真实图像裁剪过渡到渲染字形，随后用文字布局、风格和融合奖励做 DiffusionNFT 后训练。
+  * 结果口径：[官方结果](https://github.com/FireRedTeam/GlyphAnchor#results)中，Qwen-Image-Edit-2511 的 ChineseWord 综合分数由 0.496 提升至 0.807，三级字分数由 0.051 提升至 0.438。这些是作者协议下的字形结果，不直接证明非编辑区域无痕保持。
+
+* **GlyphAtlas**：
+  * 论文：[GlyphAtlas: Disentangling Stroke Detail from Layout for Scene Text Synthesis](https://arxiv.org/abs/2611.20192) · [项目](https://fr0zencrane.github.io/project-glyphatlas/) · [代码](https://github.com/Fr0zenCrane/GlyphAtlas) · [模型](https://huggingface.co/Fr0zencr4nE/GlyphAtlas)
+  * 简介：基于 FLUX.1-Fill，以场景对齐的 glyph image 固定布局，每个字符或单词另有独立分辨率的 atlas cell 提供笔画参考。Atlas-anchored attention 仅将对应 cell 绑定到所属文字区域，配合 mask-weighted flow matching 与 timestep-weighted text perceptual loss，关注小字、密集字和复杂笔画。
+  * 结果与限制：论文 ReCTS 编辑 ACC 为 69.27%，同表 FLUX-Text 为 48.35%；未在本仓库复测。[官方推理说明](https://github.com/Fr0zenCrane/GlyphAtlas#inference)采用 512×512、1–8 个文字区域，不能直接视为原生 2K / 4K 整图编辑方案。
+  * 资源：训练 / 推理代码、模型权重和 [GlyphAtlas-Data-1.5M](https://huggingface.co/datasets/Fr0zencr4nE/GlyphAtlas-Data-1.5M) 已公开；GlyphAtlas-Bi 是用于未见脚本零样本评测的中英训练版本，需与完整多语言模型区分。
 
 * **IDSpect / TextVerifier**：
   * TextVerifier 资源：[代码](https://github.com/ATH-MaaS/TextVerifier) / [模型](https://huggingface.co/ATH-MaaS/TextVerifier-CJK-CLIP) / [TextRenderBench-ZH](https://huggingface.co/datasets/ATH-MaaS/TextRenderBench-ZH)
@@ -679,6 +712,11 @@ Diffusion 让 text-in-image editing 从局部替换走向开放域图像编辑�
 * **Four-Step Text-Bearing Image Generation**：
   * 论文：[完整标题与摘要](https://arxiv.org/abs/2611.12042)
   * 简介：对 GLM-Image 的 DiT 做四步分布匹配蒸馏，保留其 AR visual prior、glyph encoder 与 VAE，并加入局部响应正则、合成文字与教师图像训练。论文报告 CVTG-2K 与 GenEval，并在 Qwen-Image 上验证迁移；未核实公开代码 / 权重。
+
+* **GuideCache**：
+  * 论文：[Text Lives in the Guidance: Preventing Silent Text Rewriting in Cached Diffusion Transformers](https://arxiv.org/abs/2611.25382) · 2026-11-19 首发，11-20 修订。
+  * 简介：发现特征缓存的 CFG 引导项误差会破坏文字，而 CLIP / ImageReward 可能变化很小。利用缓存中的引导信号预测误差，仅对选中 token 重算条件与无条件双分支，其余 token 继续复用或外推。
+  * 结果与范围：在 Z-Image 与 Qwen-Image 的 LongText-Bench 生成任务上评估。论文 TaylorSeer + GuideCache、10% 重算比例设置下，计算量约降至完整采样的 1/2.4；实测延迟加速分别为 2.28 倍和 2.11 倍。作者报告 prompt fidelity 恢复至完整采样水平，但 word accuracy 仍有差距；不能将该结论直接外推到文字替换任务或无真实双分支 CFG 的模型。截至 2026-12-01 未核实官方实现。
 
 ### 3.5 Attribute and Multilingual Control
 
@@ -792,6 +830,7 @@ Diffusion 让 text-in-image editing 从局部替换走向开放域图像编辑�
 | **U14M-Filter（TextRIRO 训练源）** | — | TextRIRO / Union14M | 3.22M filtered real scene-text images；训练时在线构造扰动 | real-image self-supervised STE；[官方训练说明](https://github.com/YesianRohn/TextRIRO#training) |
 | **TextRIRO-3M** | 2026 | TextRIRO | 3M generated long-text images | downstream long-text recognition，非真实 STE 训练集；[data](https://huggingface.co/datasets/Yesianrohn/TextRIRO-3M) |
 | **STE25K** | 2026 | HarmonyText / RePair | 25K paired STE samples | scene text editing training；[论文](https://arxiv.org/abs/2611.17733)，下载未核实 |
+| **GlyphAtlas-Data-1.5M** | 2026 | GlyphAtlas / 16 original sources | 1,535,582 training parent images；1,577,375 images/crops | multilingual scene text generation / editing training；[data](https://huggingface.co/datasets/Fr0zencr4nE/GlyphAtlas-Data-1.5M) / [preparation code](https://github.com/Fr0zenCrane/GlyphAtlas) |
 
 > ScenePair 等资源同时承担训练/评测用途；这里按“数据来源”收录，下面的 Benchmark 表再描述其评测协议。下载入口：[SCUT-Syn](https://github.com/HCIILAB/Scene-Text-Removal)、[SCUT-EnsText](https://github.com/HCIILAB/SCUT-EnsText)、[RS-STE-Dataset](https://huggingface.co/datasets/Nineve/RS-STE-Dataset)、[OTR](https://huggingface.co/datasets/cyberagent/OTR)、[TextPecker-1.5M](https://huggingface.co/datasets/CIawevy/TextPecker-1.5M)、[TextSculpt-Data](https://huggingface.co/datasets/dafbgd/TextSculpt-Data)。
 
@@ -817,7 +856,7 @@ Diffusion 让 text-in-image editing 从局部替换走向开放域图像编辑�
 | **TextSculpt-Bench** | 2026 | addition / replacement / removal / hybrid editing | English | [code/data](https://github.com/linyiheng123/TextSculptor) |
 | **TextWand-Bench** | 2026 | generation / replacement / removal，500 each | Chinese / English / symbols | [paper](https://arxiv.org/abs/2606.05730) |
 | **Constraint-discovery diagnostic** | 2026 | 461 cases / 19 secondary-constraint types | multilingual scenes | [Mind the Gap](https://arxiv.org/abs/2606.15982) |
-| **InfoTextBench** | 2026 | long, dense and rare-character rendering in generation/editing | — | [GlyphAnchor](https://arxiv.org/abs/2609.02349) |
+| **InfoTextBench** | 2026 | 133 samples with paired generation / editing tasks and explicit target text lists | Chinese / English prompt versions | [GlyphAnchor](https://arxiv.org/abs/2609.02349) / [release status](https://github.com/FireRedTeam/GlyphAnchor#todo)；截至 2026-12-01 待发布 |
 | **Text Refinement Bench** | 2026 | local text correction and image preservation | — | [data](https://huggingface.co/datasets/ATH-MaaS/TextRefinementBench) / [code](https://github.com/ATH-MaaS/PixText) |
 | **TEXTRENDERBENCH-ZH** | 2026 | per-character Chinese rendering correctness / 7,358 annotations | Chinese | [data](https://huggingface.co/datasets/ATH-MaaS/TextRenderBench-ZH) / [code](https://github.com/ATH-MaaS/TextVerifier) |
 | **VisSlideBench** | 2026 | slide generation and editing / 11 multidimensional metrics | — | [InfoVis](https://arxiv.org/abs/2610.16784) |
@@ -862,6 +901,8 @@ Diffusion 让 text-in-image editing 从局部替换走向开放域图像编辑�
 | **FETNet / PSSTRNet** | feature- and segmentation-guided text removal | [FETNet](https://github.com/GuangtaoLyu/FETNet) / [PSSTRNet](https://github.com/GuangtaoLyu/PSSTRNet) |
 | **FLUX-Text** | multilingual FLUX-Fill scene text editing | [AMAP-ML/FluxText](https://github.com/AMAP-ML/FluxText) |
 | **Glyph-ByT5 / v2** | accurate multilingual visual text rendering | [AIGText/Glyph-ByT5](https://github.com/AIGText/Glyph-ByT5) |
+| **GlyphAnchor** | position-anchored glyph rendering / editing；Z-Image / FireRed / Qwen-Image-Edit-2511 inference | [code](https://github.com/FireRedTeam/GlyphAnchor) / [models](https://huggingface.co/innerway/GlyphAnchor) |
+| **GlyphAtlas** | small / dense / multilingual text generation and editing；training / inference / data | [code](https://github.com/Fr0zenCrane/GlyphAtlas) / [model](https://huggingface.co/Fr0zencr4nE/GlyphAtlas) / [data](https://huggingface.co/datasets/Fr0zencr4nE/GlyphAtlas-Data-1.5M) |
 | **GlyphControl / GlyphDraw2** | glyph-controlled rendering / complex poster generation | [GlyphControl](https://github.com/AIGText/GlyphControl-release) / [GlyphDraw2](https://github.com/OPPO-Mente-Lab/GlyphDraw2) |
 | **GlyphPrinter / TextPecker** | preference/reward-based glyph post-training | [GlyphPrinter](https://github.com/FudanCVL/GlyphPrinter) / [TextPecker](https://github.com/CIawevy/TextPecker) |
 | **MOSTEL / RS-STE / TripleFDS** | stroke, recognition, and attribute-disentangled replacement | [MOSTEL](https://github.com/qqqyd/MOSTEL) / [RS-STE](https://github.com/ZhengyaoFang/RS-STE) / [TripleFDS](https://github.com/yusenbao01/TripleFDS) |
